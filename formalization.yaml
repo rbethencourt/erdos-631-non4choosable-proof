@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formalization of Erdős Problem #631 (Part ii): Planar Graph with List Chromatic Number 5"
+  description: >-
+    A complete, elementary, zero-sorry, zero-native_decide Lean 4 formalization of
+    Erdos631.erdos_631.parts.ii from FormalConjectures/ErdosProblems/631.lean:
+    there exists a finite planar graph (with an explicit straight-line integer planar drawing)
+    whose list chromatic number equals 5. Uses Maryam Mirzakhani's 1996 63-vertex
+    non-4-choosable planar graph, which is 4-degenerate (giving 5-choosability by a direct
+    greedy peeling induction), admits an explicit parabola straight-line embedding with a
+    purely elementary affine-separation planarity proof (no Jordan Curve Theorem), and fails
+    4-choosability via a four-block diamond-forcing argument.
+  authors:
+    - "Ryan Bethencourt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Bethencourt"
+
+classification:
+  msc2020: ["05C15", "05C10"]
+
+sources:
+  - title: "A small non-4-choosable planar graph"
+    authors:
+      - "Maryam Mirzakhani"
+    type: "article"
+    location: "Bulletin of the Institute of Combinatorics and its Applications 17 (1996), 15–18"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Constructs a 63-vertex 3-colorable planar graph M consisting of a universal vertex ∞
+      adjacent to all 42 vertices of an outerplanar cycle-plus-chords subgraph together with
+      20 degree-4 hub vertices arranged in 4 overlapping 17-vertex blocks.
+  - title: "On an early paper of Maryam Mirzakhani"
+    authors:
+      - "William J. Martin"
+    id: "https://arxiv.org/abs/1709.07540"
+    type: "preprint"
+    relationship: "other"
+    note: >-
+      Source for the explicit coordinates, list labels, and diamond-forcing exposition of
+      Mirzakhani's 63-vertex graph.
+  - title: "Formal Conjectures: ErdosProblems/631.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/631.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/631.lean"
+    relationship: "other"
+    note: >-
+      Pinned upstream commit 384a0d0e79b08027ae992a3feda8fa75c794806a;
+      Challenge.lean reproduces SimpleGraph.IsKChoosable, SimpleGraph.listChromaticNumber,
+      Erdos631.HasPlanarDrawing, and Erdos631.erdos_631.parts.ii verbatim.
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/631.lean"
+    relationship: "builds-on"
+    note: >-
+      Proves Erdos631.erdos_631.parts.ii from google-deepmind/formal-conjectures at commit
+      384a0d0e79b08027ae992a3feda8fa75c794806a.
+
+status:
+  scope: >-
+    Proves Erdos631.erdos_631.parts.ii with zero sorry, zero native_decide, no weakened
+    hypotheses, and standard Lean axioms [propext, Classical.choice, Quot.sound] only.
+    Part (i) (Thomassen's theorem that every planar graph is 5-choosable) is not proved here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Antigravity agent)"]
+      tool_setup: >-
+        Lean 4.36.0 formalization with Mathlib v4.36.0, local lake build and #print axioms
+        verification, and comparator.json configured for Palomar CI Comparator verification.
+  spend_usd: "not tracked"
+  notes: >-
+    Formalized in Lean 4.36.0 and verified locally via lake build and #print axioms
+    (standard axioms only).
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Ryan Bethencourt"
+  notes: >-
+    Definitions in Challenge.lean and Erdos631/Defs.lean match upstream
+    google-deepmind/formal-conjectures commit 384a0d0e79b08027ae992a3feda8fa75c794806a
+    word-for-word. Zero sorry, zero native_decide, and #print axioms confirms only
+    [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "Erdos631"
+  statements:
+    - source: "Mirzakhani (1996), non-4-choosable 5-choosable planar graph"
+      lean: "Erdos631.erdos_631.parts.ii"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact match to Erdos631.erdos_631.parts.ii in google-deepmind/formal-conjectures
+        (commit 384a0d0e79b08027ae992a3feda8fa75c794806a).
+
+acknowledgements: >-
+  Mathlib4 community, Lean FRO, Google DeepMind Formal Conjectures team, Maryam Mirzakhani,
+  William J. Martin, and Paul Erdős.
