@@ -60,5 +60,6 @@ in William J. Martin's *On an early paper of Maryam Mirzakhani*, arXiv:1709.0754
 
 - Lean toolchain: `leanprover/lean4:v4.36.0` (Mathlib `v4.36.0`)
 - Build: `lake build`
+- Computational checks: small finite kernel `decide` checks for adjacency, 4-degeneracy peeling, chord non-crossing, hub-corner non-collinearity, and block-level diamond forcing (zero `native_decide`, zero `decide +kernel`).
 - Axioms: `[propext, Classical.choice, Quot.sound]` only
 - License: Apache-2.0

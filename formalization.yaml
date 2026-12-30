@@ -19,6 +19,7 @@ project:
     - "Ryan Bethencourt"
 
 classification:
+  arxiv: ["math.CO"]
   msc2020: ["05C15", "05C10"]
 
 sources:
@@ -76,9 +77,21 @@ automation:
   methods:
     - method: "agent"
       models: ["Gemini (Antigravity agent)"]
+      framework: "Lean 4 + Mathlib v4.36.0"
       tool_setup: >-
         Lean 4.36.0 formalization with Mathlib v4.36.0, local lake build and #print axioms
         verification, and comparator.json configured for Palomar CI Comparator verification.
+      cost:
+        wall_time: "~14 minutes"
+        spend_usd: "not tracked"
+        hardware: "local machine (Apple Silicon macOS)"
+      prompting_notes: >-
+        Constructs Mirzakhani's 1996 63-vertex planar graph on Fin 63 with an exact integer
+        parabola straight-line embedding and affine half-plane separation (no Jordan Curve Theorem),
+        4-degeneracy greedy 5-choosability, and 4-block diamond-forcing proof of non-4-choosability.
+        Finite graph adjacency, 4-degeneracy peeling, chord non-crossing, hub-corner non-collinearity,
+        and finite diamond-forcing facts use ordinary kernel decide checks (zero native_decide,
+        zero decide +kernel).
   spend_usd: "not tracked"
   notes: >-
     Formalized in Lean 4.36.0 and verified locally via lake build and #print axioms
@@ -88,14 +101,18 @@ fidelity:
   divergences: "none known"
 
 review:
-  status: "self-assessed"
+  status: "agent-reviewed"
   reviewers:
-    - "Ryan Bethencourt"
+    - "Antigravity verification agent"
   notes: >-
-    Definitions in Challenge.lean and Erdos631/Defs.lean match upstream
-    google-deepmind/formal-conjectures commit 384a0d0e79b08027ae992a3feda8fa75c794806a
-    word-for-word. Zero sorry, zero native_decide, and #print axioms confirms only
-    [propext, Classical.choice, Quot.sound].
+    Automated verification checked word-for-word statement alignment against
+    google-deepmind/formal-conjectures at commit 384a0d0e79b08027ae992a3feda8fa75c794806a
+    (FormalConjectures/ErdosProblems/631.lean and FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/List.lean),
+    confirmed Lean Expr type and definition-value equality between Challenge and Solution for
+    SimpleGraph.IsKChoosable, SimpleGraph.listChromaticNumber, Erdos631.HasPlanarDrawing, and
+    Erdos631.erdos_631.parts.ii, confirmed lake build exits 0 with zero warnings in
+    Erdos631*.lean and Solution.lean, zero sorry/native_decide/decide +kernel/custom axioms,
+    and #print axioms yields only [propext, Classical.choice, Quot.sound].
 
 alignment:
   namespace: "Erdos631"
